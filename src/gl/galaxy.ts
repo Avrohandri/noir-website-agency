@@ -12,7 +12,6 @@ uniform float u_dist;
 uniform float u_tilt;
 uniform float u_roll;
 uniform float u_offsetY;
-uniform float u_flip;
 uniform vec2 u_mouse;
 varying float v_bright;
 varying float v_kind;
@@ -42,7 +41,6 @@ void main() {
 
   float w = -p.z;
   vec2 clip = vec2(p.x * u_focal / u_aspect, p.y * u_focal + u_offsetY * w);
-  if (u_flip > 0.5) clip.y = -clip.y;
   gl_Position = vec4(clip, 0.0, w);
 
   float persp = kind > 2.5 ? 1.0 : u_dist / w;
@@ -171,7 +169,7 @@ function compile(gl: WebGLRenderingContext, type: number, src: string) {
   return s
 }
 
-export type GalaxyOptions = { flip?: boolean; animate?: boolean }
+export type GalaxyOptions = { animate?: boolean }
 export type GalaxyHandle = { setActive: (active: boolean) => void; destroy: () => void }
 
 export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions = {}): GalaxyHandle | null {
@@ -216,7 +214,6 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions = {}
   const DIST = 2.2
   gl.uniform1f(u('u_dist'), DIST)
   gl.uniform1f(u('u_roll'), -0.16)
-  gl.uniform1f(u('u_flip'), opts.flip ? 1 : 0)
   gl.uniform1f(u('u_gain'), 1.35)
 
   gl.disable(gl.DEPTH_TEST)
