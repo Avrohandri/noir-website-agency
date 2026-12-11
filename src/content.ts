@@ -254,9 +254,7 @@ export const faq = [
   },
 ]
 
-// DUMMY: kontak contoh. Ganti dengan nomor dan email asli sebelum rilis.
-
-
+// Email dan Instagram sudah asli. DUMMY: nomor telepon dan sosial lain masih contoh.
 export const contact = {
   marquee: 'MEMBANGUN BISNIS DIGITAL',
   titleA: 'Siap',

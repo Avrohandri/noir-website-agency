@@ -1,7 +1,7 @@
 import type { Service } from '../content'
 
 // Mockup website abstrak monokrom, pengganti foto portofolio selama data masih dummy.
-type Props = { variant: Service['slug']; seed?: number; className?: string; compact?: boolean }
+type Props = { variant: Service['slug']; seed?: number; className?: string }
 
 const glows = [
   'radial-gradient(70% 55% at 70% 30%, rgba(255,255,255,0.22), transparent 70%), radial-gradient(50% 40% at 20% 80%, rgba(255,255,255,0.10), transparent 70%)',
@@ -83,7 +83,7 @@ function Screen({ variant }: { variant: Service['slug'] }) {
   )
 }
 
-export default function Visual({ variant, seed = 0, className = '', compact }: Props) {
+export default function Visual({ variant, seed = 0, className = '' }: Props) {
   return (
     <div className={`absolute inset-0 overflow-hidden bg-[#0d0d0d] ${className}`} style={{ backgroundImage: glows[seed % glows.length] }}>
       <div className="absolute inset-[9%] overflow-hidden rounded-xl border border-white/10 bg-black/50 shadow-2xl shadow-black/60 backdrop-blur-sm transition-transform duration-700 group-hover:scale-105">
@@ -93,7 +93,7 @@ export default function Visual({ variant, seed = 0, className = '', compact }: P
           <span className="h-1.5 w-1.5 rounded-full bg-white/10" />
           <span className="ml-2 h-1.5 w-1/3 rounded-full bg-white/10" />
         </div>
-        <div className={`h-[calc(100%-26px)] ${compact ? 'max-md:invisible' : ''}`}>
+        <div className="h-[calc(100%-26px)]">
           <Screen variant={variant} />
         </div>
       </div>

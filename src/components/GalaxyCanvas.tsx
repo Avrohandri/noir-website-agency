@@ -1,17 +1,17 @@
 import { useEffect, useRef } from 'react'
 import { createGalaxy } from '../gl/galaxy'
 
-type Props = { flip?: boolean; className?: string }
+type Props = { className?: string }
 
 // Canvas galaksi. Berhenti render saat keluar layar dan diam untuk pengguna reduced motion.
-export default function GalaxyCanvas({ flip, className = '' }: Props) {
+export default function GalaxyCanvas({ className = '' }: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const canvas = ref.current
     if (!canvas) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const galaxy = createGalaxy(canvas, { flip, animate: !reduced })
+    const galaxy = createGalaxy(canvas, { animate: !reduced })
     if (!galaxy) return
     let visible = false
     const sync = () => galaxy.setActive(visible && !document.hidden)
@@ -26,7 +26,7 @@ export default function GalaxyCanvas({ flip, className = '' }: Props) {
       document.removeEventListener('visibilitychange', sync)
       galaxy.destroy()
     }
-  }, [flip])
+  }, [])
 
   return (
     <div className={`absolute inset-0 overflow-hidden bg-bg ${className}`}>
