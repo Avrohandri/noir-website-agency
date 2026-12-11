@@ -13,8 +13,9 @@ type BtnProps = {
 }
 
 const isHttp = (href: string) => /^https?:\/\//i.test(href)
+
 // Tombol pill dengan ring gradient di belakang saat hover (pola dari referensi)
-export function PillLink({ href, children, variant = 'outline', className = '', onClick, external}: BtnProps) {
+export function PillLink({ href, children, variant = 'outline', className = '', onClick, external }: BtnProps) {
   const isExternal = external ?? isHttp(href)
   const base =
     'group relative isolate inline-flex items-center justify-center gap-2 rounded-full text-sm px-7 py-3.5 transition-all duration-300 hover:scale-105'
