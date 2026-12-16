@@ -67,7 +67,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             {hero.ctaPrimary.label}
           </PillLink>
           <PillLink href={hero.ctaSecondary.href} variant="outline">
-            {hero.ctaSecondary.label}...
+            {hero.ctaSecondary.label}
           </PillLink>
         </div>
       </div>

@@ -24,6 +24,7 @@ export default function Works() {
   const [k, setK] = useState(1)
   const [open, setOpen] = useState<Work | null>(null)
   const drag = useRef({ down: false, x: 0, moved: 0 })
+  const closeBtn = useRef<HTMLButtonElement>(null)
 
   // Skala kanvas mengikuti lebar layar. Di HP kartu tetap besar dan ring terpotong di sisi.
   useEffect(() => {
@@ -117,12 +118,16 @@ export default function Works() {
 
   useEffect(() => {
     if (!open) return
+    // Fokus pindah ke dialog, lalu kembali ke kartu asal saat ditutup
+    const prev = document.activeElement as HTMLElement | null
+    closeBtn.current?.focus()
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null)
     window.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
     return () => {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
+      prev?.focus()
     }
   }, [open])
 
@@ -255,6 +260,7 @@ export default function Works() {
                     Mau yang serupa <Arrow />
                   </PillLink>
                   <button
+                    ref={closeBtn}
                     type="button"
                     onClick={() => setOpen(null)}
                     className="cursor-pointer rounded-full border border-stroke px-6 py-3 text-sm text-muted hover:text-text-primary"
