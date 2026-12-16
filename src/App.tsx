@@ -25,10 +25,16 @@ export default function App() {
 
   return (
     <>
+      <a
+        href="#konten"
+        className="sr-only rounded-full bg-text-primary px-5 py-3 text-sm text-bg focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200]"
+      >
+        Lewati ke konten
+      </a>
       <AnimatePresence>{isLoading && <LoadingScreen onComplete={done} />}</AnimatePresence>
       <Navbar />
       <Starfield />
-      <main className="relative">
+      <main id="konten" className="relative">
         <Hero ready={!isLoading} />
         <Services />
         <Finder />
