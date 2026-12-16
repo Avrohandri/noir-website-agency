@@ -86,7 +86,9 @@ export default function Starfield() {
 
     // Kelip cukup 30 fps
     const loop = (t: number) => {
-      if (t - last > 33) {
+      // Hero menutupi seluruh layar di awal halaman, jadi tidak perlu menggambar
+      const covered = window.scrollY < window.innerHeight * 0.8
+      if (!covered && t - last > 33) {
         last = t
         draw(t)
       }
