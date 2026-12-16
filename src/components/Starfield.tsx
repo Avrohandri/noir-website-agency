@@ -16,11 +16,16 @@ export default function Starfield() {
     let stars: Star[] = []
     let raf = 0
     let last = 0
+    let builtW = 0
+    let builtH = 0
 
     const build = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      const w = window.innerWidth
-      const h = window.innerHeight
+      // Ukuran diambil dari canvas (tinggi 100lvh), bukan innerHeight yang berubah saat toolbar HP muncul
+      const w = canvas.clientWidth
+      const h = canvas.clientHeight
+      builtW = w
+      builtH = h
       canvas.width = Math.floor(w * dpr)
       canvas.height = Math.floor(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -44,8 +49,8 @@ export default function Starfield() {
     }
 
     const draw = (t: number) => {
-      const w = window.innerWidth
-      const h = window.innerHeight
+      const w = canvas.clientWidth
+      const h = canvas.clientHeight
       ctx.clearRect(0, 0, w, h)
       ctx.fillStyle = '#eef1f8'
       ctx.strokeStyle = '#eef1f8'
@@ -102,6 +107,8 @@ export default function Starfield() {
     }
 
     const onResize = () => {
+      // Bintang hanya diacak ulang kalau ukuran canvas benar-benar berubah
+      if (canvas.clientWidth === builtW && canvas.clientHeight === builtH) return
       build()
       draw(performance.now())
     }
@@ -118,5 +125,5 @@ export default function Starfield() {
     }
   }, [])
 
-  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-0 h-full w-full" />
+  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed top-0 left-0 z-0 h-lvh w-full" />
 }
