@@ -7,12 +7,14 @@ import { Container } from './ui'
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
-  const [n, setN] = useState(0)
+  // Pengguna reduced motion langsung melihat angka akhir tanpa animasi hitung
+  const [reduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [n, setN] = useState(reduced ? value : 0)
   useEffect(() => {
-    if (!inView) return
+    if (!inView || reduced) return
     const c = animate(0, value, { duration: 1.8, ease: EASE, onUpdate: (v) => setN(Math.round(v)) })
     return () => c.stop()
-  }, [inView, value])
+  }, [inView, value, reduced])
   return (
     <span ref={ref} className="tabular-nums">
       {n}
